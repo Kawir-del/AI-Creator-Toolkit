@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free, open-source toolkit for creators to draft hooks, video scripts, AI prompts, and content plans.">
+  <title>AI Creator Toolkit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AI Creator Toolkit home"><span class="brand-mark">✦</span> AI Creator Toolkit</a>
+    <nav aria-label="Main navigation">
+      <a href="#tools">Tools</a><a href="#about">About</a><a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> FREE · OPEN SOURCE · BUILT FOR CREATORS</div>
+      <h1>Turn your ideas into<br><span>content that connects.</span></h1>
+      <p class="hero-copy">A simple creator workspace for scroll-stopping hooks, video scripts, AI prompts, and content planning. No account needed.</p>
+      <a class="primary-btn" href="#tools">Explore the toolkit <span>↓</span></a>
+      <div class="hero-note">Your drafts stay in this browser. Nothing is uploaded.</div>
+    </section>
+
+    <section id="tools" class="workspace">
+      <div class="section-heading">
+        <div><div class="eyebrow muted">YOUR CREATOR WORKSPACE</div><h2>Pick a tool. Make something.</h2></div>
+        <span class="local-badge">● Saved locally</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Creator tools">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="hooks">Hook generator</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="script">Video script</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="prompts">AI prompts</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="planner">Content planner</button>
+      </div>
+
+      <section class="tool-panel active" id="panel-hooks" role="tabpanel">
+        <div class="panel-intro"><div class="tool-icon">↗</div><div><h3>Scroll-stopping hooks</h3><p>Turn a topic into opening lines that spark curiosity.</p></div></div>
+        <label for="hook-topic">What's your video about?</label>
+        <textarea id="hook-topic" rows="3" placeholder="Example: Why Nvidia became one of the most valuable companies..."></textarea>
+        <div class="two-col">
+          <div><label for="hook-platform">Platform</label><select id="hook-platform"><option>Instagram Reels</option><option>YouTube Shorts</option><option>TikTok</option><option>LinkedIn</option></select></div>
+          <div><label for="hook-tone">Style</label><select id="hook-tone"><option value="curiosity">Curiosity-driven</option><option value="bold">Bold and direct</option><option value="story">Story-led</option><option value="educational">Educational</option></select></div>
+        </div>
+        <button class="primary-btn generate" id="make-hooks">Generate 5 hooks</button>
+        <div class="output-wrap"><div class="output-title">YOUR HOOKS <span id="hook-count"></span></div><div id="hook-output" class="empty-state">Your five hooks will appear here.</div></div>
+      </section>
+
+      <section class="tool-panel" id="panel-script" role="tabpanel" hidden>
+        <div class="panel-intro"><div class="tool-icon">▤</div><div><h3>Video script builder</h3><p>Create a simple short-form video structure.</p></div></div>
+        <label for="script-topic">Video topic</label><textarea id="script-topic" rows="2" placeholder="What should the video explain?"></textarea>
+        <div class="two-col">
+          <div><label for="script-length">Video length</label><select id="script-length"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></div>
+          <div><label for="script-audience">Audience</label><input id="script-audience" placeholder="e.g. curious beginners"></div>
+        </div>
+        <button class="primary-btn generate" id="make-script">Build script</button>
+        <div class="output-wrap"><div class="output-title">SCRIPT OUTLINE</div><div id="script-output" class="empty-state">Your script outline will appear here.</div></div>
+      </section>
+
+      <section class="tool-panel" id="panel-prompts" role="tabpanel" hidden>
+        <div class="panel-intro"><div class="tool-icon">✧</div><div><h3>AI prompt builder</h3><p>Write clearer prompts for image and video generation tools.</p></div></div>
+        <label for="prompt-subject">What do you want to create?</label><textarea id="prompt-subject" rows="2" placeholder="Example: A realistic vintage television news studio..."></textarea>
+        <div class="two-col">
+          <div><label for="prompt-type">Format</label><select id="prompt-type"><option>Image</option><option>Video</option><option>Thumbnail</option><option>B-roll shot</option></select></div>
+          <div><label for="prompt-style">Visual style</label><select id="prompt-style"><option>Photorealistic</option><option>Cinematic</option><option>Minimal and modern</option><option>Documentary</option><option>Retro broadcast</option></select></div>
+        </div>
+        <button class="primary-btn generate" id="make-prompt">Build AI prompt</button>
+        <div class="output-wrap"><div class="output-title">READY-TO-USE PROMPT</div><div id="prompt-output" class="empty-state">Your prompt will appear here.</div></div>
+      </section>
+
+      <section class="tool-panel" id="panel-planner" role="tabpanel" hidden>
+        <div class="panel-intro"><div class="tool-icon">▦</div><div><h3>Content planner</h3><p>Keep your next ideas in one lightweight list.</p></div></div>
+        <form id="plan-form" class="plan-form">
+          <div class="two-col"><div><label for="plan-title">Content idea</label><input id="plan-title" required placeholder="e.g. 3 AI tools for students"></div><div><label for="plan-date">Publish date</label><input id="plan-date" type="date"></div></div>
+          <div class="two-col"><div><label for="plan-platform">Platform</label><select id="plan-platform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>LinkedIn</option><option>Other</option></select></div><div><label for="plan-status">Status</label><select id="plan-status"><option>Idea</option><option>Writing</option><option>Ready</option><option>Published</option></select></div></div>
+          <button class="primary-btn generate" type="submit">Add to planner +</button>
+        </form>
+        <div class="output-wrap"><div class="output-title">YOUR CONTENT PLAN <span id="plan-count"></span></div><div id="plan-list" class="empty-state">No ideas yet. Add your first one above.</div></div>
+      </section>
+    </section>
+
+    <section class="about" id="about">
+      <div><div class="eyebrow muted">MADE TO BE USEFUL</div><h2>Small tools.<br>More creative momentum.</h2></div>
+      <div class="about-copy"><p>AI Creator Toolkit is a beginner-friendly, browser-based project. It works without an API key and does not send your content to a server. The generators use reusable templates, so you can edit the results and make them your own.</p><p class="fine-print">This is an early open-source project. Suggestions, bug reports, and contributions are welcome.</p><a href="https://github.com/" target="_blank" rel="noreferrer" class="text-link">Contribute on GitHub ↗</a></div>
+    </section>
+  </main>
+  <footer><span>✦ AI Creator Toolkit</span><span>Free to use · Open source · Made for learning</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
